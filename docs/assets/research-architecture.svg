@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660" role="img" aria-labelledby="title desc">
+<title id="title">Financial report agent architecture</title><desc id="desc">Company inputs flow through collection, iterative analysis, synthesis, and Markdown or Word export. Separate industry, macro, and retrieval tools are available.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m0 0 7 3.5L0 7" fill="#7e96ac"/></marker></defs>
+<rect width="1280" height="660" rx="18" fill="#0e192b"/>
+<g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<text x="48" y="52" font-size="12" letter-spacing="2.5" fill="#ff9a5e">SYSTEM ARCHITECTURE</text>
+<text x="48" y="91" font-size="27" font-weight="700" fill="#edf4fb">A research pipeline with execution feedback.</text>
+<text x="48" y="121" font-size="14" fill="#9fb4c9">INPUT / Company · ticker · market · research question · supplied files</text>
+<rect x="46" y="150" width="1188" height="317" rx="12" fill="#132136" stroke="#2e435a"/>
+<text x="70" y="180" font-size="11" letter-spacing="2" fill="#9ab6c8">INTEGRATED COMPANY PIPELINE</text>
+
+<rect x="70" y="205" width="252" height="194" rx="9" fill="#0e192b" stroke="#34485c"/><text x="87" y="232" fill="#6ad6bf" font-size="11" letter-spacing="1.6">01 / COLLECT</text><text x="87" y="263" fill="#e7eff8" font-size="17" font-weight="650">Public context</text>
+<text x="87" y="292" font-size="12" fill="#a7bbcd">Financial statements</text>
+<text x="87" y="316" font-size="12" fill="#a7bbcd">Company / shareholder data</text>
+<text x="87" y="340" font-size="12" fill="#a7bbcd">Peer discovery · web search</text>
+<text x="87" y="380" font-size="10" fill="#6ad6bf">AKShare · pandas · DDGS</text>
+<path d="M328 301h30" fill="none" stroke="#7e96ac" marker-end="url(#arrow)"/>
+<rect x="366" y="205" width="252" height="194" rx="9" fill="#0e192b" stroke="#34485c"/><text x="383" y="232" fill="#9c9bdd" font-size="11" letter-spacing="1.6">02 / ANALYZE</text><text x="383" y="263" fill="#e7eff8" font-size="17" font-weight="650">Iterative Python agent</text>
+<text x="383" y="292" font-size="12" fill="#a7bbcd">Generate code</text>
+<text x="383" y="316" font-size="12" fill="#a7bbcd">Execute and inspect output</text>
+<text x="383" y="340" font-size="12" fill="#a7bbcd">Collect figures and analysis</text>
+<text x="383" y="380" font-size="10" fill="#9c9bdd">LLM API · CodeExecutor</text>
+<path d="M624 301h30" fill="none" stroke="#7e96ac" marker-end="url(#arrow)"/>
+<rect x="662" y="205" width="252" height="194" rx="9" fill="#0e192b" stroke="#34485c"/><text x="679" y="232" fill="#c6afdf" font-size="11" letter-spacing="1.6">03 / SYNTHESIZE</text><text x="679" y="263" fill="#e7eff8" font-size="17" font-weight="650">Develop the research</text>
+<text x="679" y="292" font-size="12" fill="#a7bbcd">Merge company / peer analysis</text>
+<text x="679" y="316" font-size="12" fill="#a7bbcd">Generate outline</text>
+<text x="679" y="340" font-size="12" fill="#a7bbcd">Write in-depth sections</text>
+<text x="679" y="380" font-size="10" fill="#c6afdf">Prompt orchestration</text>
+<path d="M920 301h30" fill="none" stroke="#7e96ac" marker-end="url(#arrow)"/>
+<rect x="958" y="205" width="252" height="194" rx="9" fill="#0e192b" stroke="#34485c"/><text x="975" y="232" fill="#e2bd7b" font-size="11" letter-spacing="1.6">04 / EXPORT</text><text x="975" y="263" fill="#e7eff8" font-size="17" font-weight="650">Package the deliverable</text>
+<text x="975" y="292" font-size="12" fill="#a7bbcd">Markdown reports</text>
+<text x="975" y="316" font-size="12" fill="#a7bbcd">Chart images</text>
+<text x="975" y="340" font-size="12" fill="#a7bbcd">Word documents via Pandoc</text>
+<text x="975" y="380" font-size="10" fill="#e2bd7b">Markdown · images · DOCX</text>
+<path d="M586 403v26H402v-26" fill="none" stroke="#8e8bc7" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="494" y="449" text-anchor="middle" font-size="11" fill="#b7afd9">execution output → next reasoning round</text>
+<text x="48" y="507" font-size="11" letter-spacing="2" fill="#9ab6c8">INDEPENDENT ENTRY POINTS &amp; EXTENSIONS</text>
+
+<rect x="48" y="530" width="380" height="82" rx="8" fill="#15253a" stroke="#2b4056"/><text x="66" y="558" font-size="15" font-weight="600" fill="#dce7f3">Industry &amp; macro flows</text><text x="66" y="586" font-size="11" fill="#99b1c7">PocketFlow · search · LLM → Markdown</text>
+<rect x="450" y="530" width="380" height="82" rx="8" fill="#15253a" stroke="#2b4056"/><text x="468" y="558" font-size="15" font-weight="600" fill="#dce7f3">Embedding retrieval</text><text x="468" y="586" font-size="11" fill="#99b1c7">Ollama · SQLite · NumPy L2 search</text>
+<rect x="852" y="530" width="380" height="82" rx="8" fill="#15253a" stroke="#2b4056"/><text x="870" y="558" font-size="15" font-weight="600" fill="#dce7f3">Reusable building blocks</text><text x="870" y="586" font-size="11" fill="#99b1c7">DeepSeek / Ollama adapters · prompts</text>
+</g></svg>

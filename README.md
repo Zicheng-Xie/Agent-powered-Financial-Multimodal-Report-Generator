@@ -1,28 +1,49 @@
 <div align="center">
 
-<img src="docs/assets/research-banner.svg" width="100%" alt="Agent-powered Financial Research — from market signals to research reports" />
+<a href="https://tianchi.aliyun.com/specials/promotion/afac2025"><img src="docs/assets/tianchi-logo.png" width="270" alt="Tianchi / 天池" /></a>
 
-# Agent-powered Financial Multimodal Report Generator
+<br/><br/>
 
-**A Python research pipeline connecting financial data, iterative analysis, charts, and written reports.**
+<img src="docs/assets/research-banner.svg" width="100%" alt="Financial Report Agent — Alibaba Tianchi AFAC2025 competition project, June–August 2025" />
+
+# Financial Report Agent
+
+### Agent-powered Financial Multimodal Report Generator
+
+**From public financial data to analysis, charts, and structured research reports.**
 
 <p>
-  <img src="https://img.shields.io/badge/Python-Research%20Pipeline-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python research pipeline" />
-  <img src="https://img.shields.io/badge/Agents-Iterative%20Analysis-158575?style=flat-square" alt="Iterative analysis agents" />
-  <img src="https://img.shields.io/badge/LLM-OpenAI%20Compatible-5960A8?style=flat-square" alt="OpenAI-compatible LLM APIs" />
-  <img src="https://img.shields.io/badge/Output-Markdown%20%2B%20Word-B18A48?style=flat-square" alt="Markdown and Word export" />
+  <a href="https://tianchi.aliyun.com/specials/promotion/afac2025"><img src="https://img.shields.io/badge/Alibaba%20Tianchi-AFAC%202025-FF6A00?style=flat-square" alt="Alibaba Tianchi AFAC2025" /></a>
+  <img src="https://img.shields.io/badge/Project%20Period-Jun%E2%80%93Aug%202025-34465D?style=flat-square" alt="Project period June–August 2025" />
+  <img src="https://img.shields.io/badge/Python-Research%20Agents-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python research agents" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-52647A?style=flat-square" alt="MIT license" /></a>
 </p>
 
-[Architecture](#architecture) · [Capabilities](#capabilities) · [Quick start](#quick-start) · [Configuration](#configuration) · [Engineering notes](#engineering-notes)
+[Competition](#competition) · [Quick start](#quick-start) · [Architecture](#architecture) · [Research workflows](#research-workflows) · [Engineering notes](#engineering-notes)
 
-[中文说明](README.zh-CN.md) · [Repository guide](docs/REPOSITORY_STRUCTURE.md) · [Analysis agent guide](financial_reports/agents/data_analysis_agent/README.md)
+[中文说明](README.zh-CN.md) · [Agent API guide](financial_reports/agents/data_analysis_agent/README.md) · [Repository map](docs/REPOSITORY_STRUCTURE.md)
 
 </div>
 
 ---
 
-## Financial research, assembled into a workflow
+## Competition
+
+Developed during **June–August 2025** for the **Alibaba Tianchi 2025 competition**, this repository focuses on agent-powered financial multimodal report generation. It brings public data collection, iterative code execution, quantitative charts, and long-form writing into one research workflow.
+
+The related **AFAC2025 Challenge Track 4** is titled **智能体赋能的金融多模态报告自动化生成**. Its research setting spans company, industry, and macroeconomic reports. The integrated company pipeline and standalone industry/macro scripts implement those research directions through distinct entry points.
+
+[AFAC2025 event](https://tianchi.aliyun.com/specials/promotion/afac2025) · [Track 4](https://tianchi.aliyun.com/competition/entrance/532354/information)
+
+<table>
+<tr>
+<td align="center" width="33%"><strong>3 research directions</strong><br/><sub>Company · Industry · Macro</sub></td>
+<td align="center" width="34%"><strong>2 company-pipeline stages</strong><br/><sub>Collection &amp; analysis → in-depth writing</sub></td>
+<td align="center" width="33%"><strong>20-round analysis budget</strong><br/><sub>Configurable agent iteration limit</sub></td>
+</tr>
+</table>
+
+## What the system does
 
 Move from a company identifier or a research question to a structured draft with supporting analysis and charts. The integrated company pipeline collects public information, analyzes individual companies and peers through an LLM-assisted Python agent, and develops the resulting Markdown into an in-depth report with optional Word export.
 
@@ -47,70 +68,6 @@ Combine company and peer analysis, generate an outline, develop sections, and pr
 </td>
 </tr>
 </table>
-
-## Architecture
-
-The company pipeline is the primary end-to-end entry point. Industry/macro flows and the retrieval toolkit have their own entry points. The diagram follows those code boundaries.
-
-```mermaid
-flowchart TB
-    IN["Research input<br/>Company · ticker · market · question"]
-
-    subgraph CORE["COMPANY RESEARCH / integrated generator"]
-        direction TB
-        COL["01 · Collect context<br/>Statements · company data · peers · web search"]
-        ANA["02 · Analyze companies and peers<br/>DataAnalysisAgent"]
-        CODE["Generate Python → Execute → Inspect<br/>CodeExecutor · session artifacts"]
-        BASE["03 · Assemble basic research<br/>Merge individual and comparative analysis"]
-        DEEP["04 · Develop in-depth report<br/>Background → outline → sections"]
-        COL --> ANA
-        ANA --> CODE
-        CODE -->|"execution feedback"| ANA
-        ANA --> BASE --> DEEP
-    end
-
-    IN --> COL
-    API["OpenAI-compatible LLM API"] -.-> ANA
-    API -.-> DEEP
-    CODE --> IMG["Chart images"]
-    DEEP --> MD["Markdown report"]
-    DEEP --> DOC["Word document<br/>Pandoc executable required"]
-
-    subgraph EXT["INDEPENDENT WORKFLOWS & TOOLKIT"]
-        direction LR
-        FLOW["Industry / macro research<br/>PocketFlow · search · LLM → Markdown"]
-        RAG["Embedding retrieval<br/>SQLite · NumPy L2 search"]
-        LLM["Model adapters<br/>DeepSeek · local Ollama"]
-        TMP["Prompt libraries<br/>Analysis · structure · content"]
-        RAG --> LLM
-    end
-
-    classDef input fill:#edf3fb,stroke:#647b9d,color:#23334b
-    classDef core fill:#e5f5f0,stroke:#268576,color:#124d43
-    classDef agent fill:#eaeafa,stroke:#7971b5,color:#373269
-    classDef output fill:#fff4dc,stroke:#b68e49,color:#67501e
-    classDef toolkit fill:#f1f4f8,stroke:#8c9aaf,color:#36465b
-    class IN,API input
-    class COL,BASE,DEEP core
-    class ANA,CODE agent
-    class IMG,MD,DOC output
-    class FLOW,RAG,LLM,TMP toolkit
-    style CORE fill:#f8fcfb,stroke:#97c8bd,stroke-width:2px
-    style EXT fill:#fafbfe,stroke:#c3cddd,stroke-width:1px
-```
-
-## Capabilities
-
-| Layer | What it does | Implementation / stack | Current scope |
-| :--- | :--- | :--- | :--- |
-| **Company orchestration** | Runs collection, company/peer analysis, report merging, and deeper report development | [Integrated generator](financial_reports/generators/integrated_research_report_generator.py) · Python · LLM requests | Two-stage company pipeline with programmatic constructor |
-| **Financial collection** | Collects statements and company information, including shareholder and competitor discovery utilities | [Collectors](financial_reports/collectors/) · AKShare · pandas · web search | Provider-backed collection; availability depends on market and source |
-| **Analysis agent** | Iterates between generated code, execution results, and final analysis; collects figures | [DataAnalysisAgent](financial_reports/agents/data_analysis_agent/data_analysis_agent.py) · OpenAI-compatible client | Configurable round budget and session outputs |
-| **Code and charts** | Executes generated Python in a reusable environment and captures figures and tabular results | [CodeExecutor](financial_reports/agents/data_analysis_agent/utils/code_executor.py) · Matplotlib · pandas · NumPy · DuckDB | Local execution with code checks; review the execution policy before running untrusted inputs |
-| **Industry / macro research** | Searches for information and develops research sections through flow nodes | [Workflows](financial_reports/workflows/) · bundled PocketFlow engine · DuckDuckGo | Standalone entry points with topics set in the scripts |
-| **Retrieval toolkit** | Stores embeddings and metadata and ranks results by L2 distance | [RAG utilities](financial_reports/backend/utils/RAG.py) · SQLite · NumPy · Ollama embeddings | Independent backend utility; default top-k is 5 |
-| **Model adapters** | Supports provider API requests and local model calls | [Backend utilities](financial_reports/backend/utils/) · [LLM service](financial_reports/services/llm.py) | DeepSeek requests, local Ollama embeddings, and a local chat request method |
-| **Report export** | Writes Markdown, handles report images, and invokes Word conversion | Integrated generator · Pandoc | Word export requires Pandoc on `PATH` |
 
 ## Quick start
 
@@ -173,7 +130,98 @@ result = quick_analysis(
 
 For the analysis interface and session behavior, see the [agent guide](financial_reports/agents/data_analysis_agent/README.md).
 
+## Architecture
+
+The company pipeline is the primary end-to-end entry point. Industry/macro flows and the retrieval toolkit have their own entry points. The diagram follows those code boundaries.
+
+![Architecture — collection, iterative analysis, synthesis, and export](docs/assets/research-architecture.svg)
+
+<details>
+<summary><strong>Explore the editable Mermaid architecture</strong></summary>
+
+```mermaid
+flowchart TB
+    IN["Research input<br/>Company · ticker · market · question"]
+
+    subgraph CORE["COMPANY RESEARCH / integrated generator"]
+        direction TB
+        COL["01 · Collect context<br/>Statements · company data · peers · web search"]
+        ANA["02 · Analyze companies and peers<br/>DataAnalysisAgent"]
+        CODE["Generate Python → Execute → Inspect<br/>CodeExecutor · session artifacts"]
+        BASE["03 · Assemble basic research<br/>Merge individual and comparative analysis"]
+        DEEP["04 · Develop in-depth report<br/>Background → outline → sections"]
+        COL --> ANA
+        ANA --> CODE
+        CODE -->|"execution feedback"| ANA
+        ANA --> BASE --> DEEP
+    end
+
+    IN --> COL
+    API["OpenAI-compatible LLM API"] -.-> ANA
+    API -.-> DEEP
+    CODE --> IMG["Chart images"]
+    DEEP --> MD["Markdown report"]
+    DEEP --> DOC["Word document<br/>Pandoc executable required"]
+
+    subgraph EXT["INDEPENDENT WORKFLOWS & TOOLKIT"]
+        direction LR
+        FLOW["Industry / macro research<br/>PocketFlow · search · LLM → Markdown"]
+        RAG["Embedding retrieval<br/>SQLite · NumPy L2 search"]
+        LLM["Model adapters<br/>DeepSeek · local Ollama"]
+        TMP["Prompt libraries<br/>Analysis · structure · content"]
+        RAG --> LLM
+    end
+
+    classDef input fill:#edf3fb,stroke:#647b9d,color:#23334b
+    classDef core fill:#e5f5f0,stroke:#268576,color:#124d43
+    classDef agent fill:#eaeafa,stroke:#7971b5,color:#373269
+    classDef output fill:#fff4dc,stroke:#b68e49,color:#67501e
+    classDef toolkit fill:#f1f4f8,stroke:#8c9aaf,color:#36465b
+    class IN,API input
+    class COL,BASE,DEEP core
+    class ANA,CODE agent
+    class IMG,MD,DOC output
+    class FLOW,RAG,LLM,TMP toolkit
+    style CORE fill:#f8fcfb,stroke:#97c8bd,stroke-width:2px
+    style EXT fill:#fafbfe,stroke:#c3cddd,stroke-width:1px
+```
+
+</details>
+
+## Research workflows
+
+| Research direction | Starting point | Analysis path | Deliverable |
+| :--- | :--- | :--- | :--- |
+| **Company / equity** | Company name, ticker, market | Collect statements and company context → analyze companies and peers → build an outline and sections | Basic and in-depth company reports, figures, optional Word export |
+| **Industry / subsector** | Topic configured in the industry script | Search → research decisions → section generation via PocketFlow nodes | Industry research Markdown |
+| **Macroeconomics / strategy** | Topic configured in the macro script | Search and LLM-assisted research through the macro workflow | Macro research Markdown |
+| **Your own dataset** | Research question plus supplied file paths | Iterative Python analysis through `quick_analysis` | Analysis result and collected chart artifacts |
+
+The core engineering pattern is the **execution-feedback loop**. The agent produces Python, inspects execution output, and uses that feedback in subsequent rounds before assembling the report. The retrieval backend and prompt libraries are available as separate integration components.
+
+## Module reference
+
+<details>
+<summary><strong>Responsibilities, technology stack, and implementation scope</strong></summary>
+
+| Layer | What it does | Implementation / stack | Current scope |
+| :--- | :--- | :--- | :--- |
+| **Company orchestration** | Runs collection, company/peer analysis, report merging, and deeper report development | [Integrated generator](financial_reports/generators/integrated_research_report_generator.py) · Python · LLM requests | Two-stage company pipeline with programmatic constructor |
+| **Financial collection** | Collects statements and company information, including shareholder and competitor discovery utilities | [Collectors](financial_reports/collectors/) · AKShare · pandas · web search | Provider-backed collection; availability depends on market and source |
+| **Analysis agent** | Iterates between generated code, execution results, and final analysis; collects figures | [DataAnalysisAgent](financial_reports/agents/data_analysis_agent/data_analysis_agent.py) · OpenAI-compatible client | Configurable round budget and session outputs |
+| **Code and charts** | Executes generated Python in a reusable environment and captures figures and tabular results | [CodeExecutor](financial_reports/agents/data_analysis_agent/utils/code_executor.py) · Matplotlib · pandas · NumPy · DuckDB | Local execution with code checks; review the execution policy before running untrusted inputs |
+| **Industry / macro research** | Searches for information and develops research sections through flow nodes | [Workflows](financial_reports/workflows/) · bundled PocketFlow engine · DuckDuckGo | Standalone entry points with topics set in the scripts |
+| **Retrieval toolkit** | Stores embeddings and metadata and ranks results by L2 distance | [RAG utilities](financial_reports/backend/utils/RAG.py) · SQLite · NumPy · Ollama embeddings | Independent backend utility; default top-k is 5 |
+| **Model adapters** | Supports provider API requests and local model calls | [Backend utilities](financial_reports/backend/utils/) · [LLM service](financial_reports/services/llm.py) | DeepSeek requests, local Ollama embeddings, and a local chat request method |
+| **Report export** | Writes Markdown, handles report images, and invokes Word conversion | Integrated generator · Pandoc | Word export requires Pandoc on `PATH` |
+
+
+</details>
+
 ## Configuration
+
+<details>
+<summary><strong>Model settings, search limits, and retrieval parameters</strong></summary>
 
 These values are **code defaults or call-site settings**. They describe the current execution budget and model behavior.
 
@@ -182,7 +230,7 @@ These values are **code defaults or call-site settings**. They describe the curr
 | Analysis round limit | **20 rounds** | Agent constructor `max_rounds`; integrated analysis calls also pass 20 |
 | Base agent temperature | **0.1** | [LLMConfig](financial_reports/agents/data_analysis_agent/config/llm_config.py) |
 | Base agent output budget | **16,384 tokens** | `LLMConfig.max_tokens`; actual provider/model limits still apply |
-| Company data-collection LLM configuration | **0.7 temperature**, **16,384 output tokens** | Integrated generator |
+| Integrated generator LLM configuration | **0.7 temperature**, **16,384 output tokens** | Integrated generator |
 | In-depth outline | **0.3 temperature**, **4,096 output tokens** | `generate_outline` |
 | In-depth sections | **0.5 temperature**, **16,384 output tokens** | `generate_section` |
 | Integrated web search | **Up to 10 results** per configured call | Integrated generator search calls |
@@ -191,6 +239,9 @@ These values are **code defaults or call-site settings**. They describe the curr
 | Local embedding model | **bge-m3:latest** | Backend Ollama requests |
 
 Set `OPENAI_MODEL` explicitly. The integrated generator and base agent currently have different fallback model names. The standalone LLM service also exposes a local `qwen2:0.5b` request method.
+
+
+</details>
 
 ## Outputs and research artifacts
 
@@ -214,7 +265,7 @@ The committed [industry search sample](data/samples/industry/all_search_results.
 python -m unittest discover -s tests -v
 ```
 
-The [offline suite](tests/test_repository_layout.py) covers four areas—Python/notebook syntax, internal module references, provider-free prompt imports, and successor execution in the bundled workflow engine. Live data collection, LLM analysis quality, and full report generation require separate integration runs. This README update was checked against the repository sources; it does not add a new benchmark run.
+The [offline suite](tests/test_repository_layout.py) covers four areas—Python/notebook syntax, internal module references, provider-free prompt imports, and successor execution in the bundled workflow engine. Live data collection, LLM analysis quality, and full report generation require separate integration runs. For reproducible runs, record the model identifier, provider, source-data date, configuration, and generated artifacts together.
 
 ### Entry points
 
@@ -258,6 +309,12 @@ docs/                          # Architecture, migration records, references, vi
 ```
 
 Backend prompt copies live in `backend/templates/`; reusable prompt libraries live in `templates/` and are available to integrate as needed. The [repository guide](docs/REPOSITORY_STRUCTURE.md) describes the layout. The [migration inventory](docs/reorganization-manifest.json) maps original paths to current files, while the [local integration record](docs/history/LOCAL_INTEGRATION.md) retains the earlier layout's history.
+
+## Design acknowledgments
+
+README presentation draws on the navigation and onboarding patterns of [Dify](https://github.com/langgenius/dify), the runnable examples and component boundaries of [AutoGen](https://github.com/microsoft/autogen), and the workflow-oriented organization of [ChatDev](https://github.com/OpenBMB/ChatDev). The diagrams and project wording here describe this repository's implementation.
+
+The Tianchi platform logo is sourced from the [official Tianchi site](https://tianchi.aliyun.com/). Its use identifies the competition context. This repository is a participant project, independently maintained by its author.
 
 ## License and research use
 

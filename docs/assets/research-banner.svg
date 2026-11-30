@@ -12,8 +12,8 @@
 <rect width="1280" height="560" rx="20" fill="url(#grid)"/>
 <ellipse cx="1030" cy="270" rx="350" ry="310" fill="url(#glow)"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
-<rect x="58" y="51" width="7" height="7" rx="2" fill="#65d7bd"/>
-<text x="79" y="60" fill="#a7bdce" font-size="12" font-weight="600" letter-spacing="2.6">FINANCIAL RESEARCH / AGENT WORKFLOWS</text>
+<rect x="58" y="51" width="7" height="7" rx="2" fill="#ff8a45"/>
+<text x="79" y="60" fill="#a7bdce" font-size="12" font-weight="600" letter-spacing="2.6">ALIBABA TIANCHI / AFAC2025 PROJECT</text>
 <text x="56" y="144" fill="#f1f6fc" font-size="55" font-weight="750" letter-spacing="-2">From market signals</text>
 <text x="56" y="208" fill="#76dec5" font-size="55" font-weight="750" letter-spacing="-2">to research reports.</text>
 <text x="59" y="258" fill="#a2b5c9" font-size="17">Public data. Iterative Python analysis. Charts and narrative.</text>
@@ -26,9 +26,9 @@
 <path d="M501 311h24m-5-4 5 4-5 4" stroke="#536d80" fill="none"/>
 <rect x="532" y="296" width="100" height="30" rx="6" fill="#342f27" stroke="#6b5b3d"/><text x="582" y="316" text-anchor="middle" fill="#ebc98f">EXPORT</text>
 </g>
-<path d="M58 367h568" stroke="#27394c"/>
-<text x="58" y="400" fill="#e5edf8" font-size="17" font-weight="650">Company research · Industry &amp; macro</text>
-<text x="58" y="429" fill="#879fb5" font-size="14">OpenAI-compatible APIs · DeepSeek · Local Ollama</text>
+<path d="M58 367h568" stroke="#27394c"/><path d="M58 367h88" stroke="#ff8a45" stroke-width="2"/>
+<text x="58" y="400" fill="#e5edf8" font-size="17" font-weight="650">Built for financial research agents</text>
+<text x="58" y="429" fill="#879fb5" font-size="14">Company · Industry · Macro / June–August 2025</text>
 <!-- A diagrammatic research dashboard, not an empirical performance chart. -->
 <g transform="translate(730 78)">
 <rect width="494" height="369" rx="14" fill="#0c1727" stroke="#2a4154"/>
@@ -56,6 +56,6 @@
 </g>
 <path d="M58 485h1166" stroke="#27394c"/>
 <text x="58" y="516" fill="#6e879f" font-size="11" letter-spacing="1.7">AGENT-POWERED FINANCIAL MULTIMODAL REPORT GENERATOR</text>
-<text x="1223" y="516" text-anchor="end" fill="#88a4b6" font-size="11">PYTHON / RESEARCH TOOLING</text>
+<text x="1223" y="516" text-anchor="end" fill="#88a4b6" font-size="11">COMPETITION PROJECT / 2025</text>
 </g>
 </svg>
